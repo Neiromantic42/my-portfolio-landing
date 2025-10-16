@@ -1,0 +1,253 @@
+            html, body { /* Сброс отступов и полей по умолчанию, убирает стандартные отступы, чтобы начинать верстку «с нуля */
+                margin: 0; /* Внешние отступы вокруг body */
+                padding: 0; /* Внутренние отступы body */
+                background-color: #faf8f7;
+            }
+
+           * { /* Применяем стиль ко всем элементам на странице */
+                font-family: 'Roboto', sans-serif; /* Устанавливаем основной шрифт Roboto, а если он недоступен — запасной шрифт без засечек */
+            }
+            
+            header { /* Стили для шапки сайта */
+                height: 100px; /* Высота блока header */
+                padding: 0 40px; /* Внутренние отступы: сверху и снизу — 0px, слева и справа — 40px */
+                /* Эквивалент:
+                   padding-top: 0px;
+                   padding-right: 40px;
+                   padding-bottom: 0px;
+                   padding-left: 40px;
+                */
+            }
+
+            a {
+                color: black; /* Задаем черный цвет всем ссылкам */
+                text-decoration: none; /* Убираем подчеркивание */
+            }
+            a:hover {
+                text-decoration: underline; /* Делаем подчеркивание ссылки только при наведении */
+            }
+            
+            header > div { /* Выбирает все div, которые являются прямыми потомками header */
+                display: flex; /* Превращает этот div в flex-контейнер, его прямые дети становятся flex-элементами */
+                justify-content: space-between; /* Размещает детей контейнера по краям с равным промежутком между ними */
+                align-items: center; /* Выравнивает дочерние элементы по центру по вертикали внутри контейнера */
+            }
+
+            .header-links a { /* Настраиваем расстояние между ссылками в хедере */
+                margin-right: 15px; /* расстояние между ссылками */
+            }
+            .header-links a:last-child { /* Настраиваем расстояние у последней ссылке в хедере */
+                margin-right: 0; /* расстояние у последней ссылки в хедере 0 пикселей, чтобы не сдвигать элементы справа */
+            }
+            header span {
+                margin-right: 20px;
+            }
+
+            .fixed-container { /* Контейнер для ограничения ширины и центрирования содержимого */
+                max-width: 1200px; /* Максимальная ширина контейнера — не больше 1200px */
+                height: 100%; /* Высота равна 100% высоты родителя */
+                margin-left: auto; /* Автоматический отступ слева для выравнивания по центру */
+                margin-right: auto; /* Автоматический отступ справа для выравнивания по центру */
+            }
+            .fixed-container h2 { /* Выбираем все заголовки h2 внутри элементов с классом fixed-container */
+                font-size: 40px; /* Устанавливаем размер шрифта заголовка 35 пикселей, чтобы соответствовал макету */
+                margin-bottom: 40px;
+            }
+
+            .services { /* Контейнер для списка услуг */
+                display: flex; /* Делаем контейнер flex-контейнером */
+                justify-content: space-between; /* Распределяем дочерние div равномерно по ширине с пробелами между ними */
+                margin-bottom: 30px; /* Добавляем внешний отступ снизу, чтобы отделить блок услуг от кнопки */
+
+            }
+
+            .services > div { /* Выбирает все div, которые являются прямыми потомками элемента с классом "services" */
+                 width: 200px; /* Задаёт ширину каждого такого div равной 200 пикселей */
+                 margin-right: 115px;
+            }
+
+            .services img { /* Выбирает все изображения внутри элемента с классом services */
+                width: 150px; /* Устанавливает ширину картинки 150 пикселей */
+                margin-bottom: 15px;
+            }
+            .services p {
+                width: 250px;
+            }
+
+            section { /* Стили для всех разделов страницы */
+                padding: 40px; /* Внутренние отступы со всех сторон */
+                /* Эквивалент:
+                   padding-top: 40px;
+                   padding-right: 40px;
+                   padding-bottom: 40px;
+                   padding-left: 40px;
+                */
+            }
+            .second-section {
+                margin-bottom: 60px;
+            }
+
+            .third-section {
+                margin-bottom: 60px;
+            }
+
+            .work-examples {/* Контейнер для примера выполненных работ */
+                display: flex; /* Делаем контейнер flex-контейнером */
+                justify-content: flex-start; /* Распределяем дочерние div равномерно по ширине с пробелами между ними */
+                gap: 200px;
+                margin-bottom: 30px; /* Добавляем внешний отступ снизу, чтобы отделить блок услуг от кнопки */
+            }
+            .work-examples > div { /* Выбирает все div, которые являются прямыми потомками элемента с классом "work-examples" */
+                width: 200px; /* Задаёт ширину каждого такого div равной 200 пикселей */
+                /* margin-right: 200px; */
+            }
+            .work-examples img {/* Выбирает все изображения внутри элемента с классом work-examples */
+                width: 350px;
+
+            }
+            .work-examples p {
+                white-space: nowrap;
+            }
+
+
+            .price-info { /* Селектор для блока с классом price-info */
+                background-color: #3d52fe; /* Задаёт фон блока синим цветом */
+                color: #fff; /* Задаёт цвет текста внутри блока белым */
+                height: 350px;
+            }
+
+            .price-info h2 {
+                margin-bottom: 90px; /* Задаем нижний отступ от текста в 90 */
+                width: 50%; /* Задаем ширину текста в 50 % от шитрины блока  */
+            }
+            .price-info p {
+                width: 50%;
+            }
+
+
+
+            footer .fixed-container { /* Стили для подвала сайта */
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                padding: 50px;
+            }
+            .footer-links {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+            .action {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: flex-start;
+            }
+            .icons {
+                display: flex;
+                flex-direction: row;
+                gap: 20px;
+            }
+
+            .contacts {
+                display: flex;
+                justify-content: center;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .action button {
+                margin-bottom: 25px;
+            }
+
+            footer img {
+                width: 17px;
+                height: 14px;
+            }
+
+
+
+            .first-block { /* Селектор для блока с классом first-block — первый раздел страницы */
+                height: 400px; /* Устанавливает высоту блока в 400 пикселей, чтобы фоновое изображение занимало больше места */
+                margin-bottom: 40px;
+                /* Можно добавить padding, margin, border для управления внутренними и внешними отступами и рамками */
+            }
+
+            .first-block h1 { /* Селектор для заголовка h1 внутри блока first-block */
+                margin-bottom: 0px; /* Убирает нижний внешний отступ заголовка, чтобы контролировать расстояние до следующего элемента */
+            }
+
+            .first-block h1 { /* Селектор для заголовка h1 внутри блока first-block */
+                font-size: 50px; /* Устанавливает размер шрифта заголовка в 50 пикселей для соответствия макету */
+            }
+
+            .light-button { /* Селектор для кнопки с классом light-button */
+                border: 1px solid black; /* Задаёт рамку толщиной 1px и чёрного цвета */
+                background-color: transparent; /* Делает фон кнопки прозрачным */
+                border-radius: 5px; /* Скругляет углы кнопки радиусом 5px */
+            }
+
+
+            .dark-button { /* Селектор для кнопки с классом dark-button */
+                background-color: #3d52fe; /* Задаёт фон кнопки синим цветом */
+                border: 1px solid #3d52fe; /* Задаёт рамку толщиной 1px того же синего цвета */
+                border-radius: 5px; /* Скругляет углы кнопки радиусом 5px */
+                color: #fff; /* Делает цвет текста белым */
+                margin-top: 20px;
+            }
+
+
+            button { /* Применяет стили ко всем кнопкам на странице */
+                padding: 10px 30px; /* Внутренние отступы: 10px сверху и снизу, 30px слева и справа */
+                cursor: pointer; /* Меняет указатель мыши на руку при наведении */
+                border-radius: 5px; /* Скругляет углы кнопки */
+            }
+
+            .first-block > div { /* Выбирает все div, которые являются прямыми потомками элемента с классом first-block */
+                display: flex; /* Превращает этот div в flex-контейнер, его прямые дети становятся flex-элементами */
+                flex-direction: column; /* Располагает flex-элементы в колонку (вертикально) */
+                justify-content: center; /* Выравнивает flex-элементы по центру вдоль основной оси (вертикально) */
+                align-items: flex-start; /* Выравнивает элементы по началу поперечной оси (слева) */
+                background-image: url('../img/background-img/men4.png'); /* фон — картинка */
+                background-size: contain; /* масштабируем картинку чтобы целиком помещалась */
+                background-repeat: no-repeat; /* не повторять картинку */
+                background-position: right center; /* позиционируем картинку справа по центру */
+                background-color: #faf8f7; /* Устанавливаем задний фон блока в цвет картинки(фотки) #faf8f7 */
+            }
+
+            .popup-container { /* Cтили для всплывающего окна */
+                background-color: #000000e3; /* Полупрозрачный черный фон (эффект затемнения заднего фона) */
+                position: fixed; /* Фиксируем контейнер относительно окна браузера, чтобы он не прокручивался */
+                width: 100%; /* Контейнер занимает всю ширину окна */
+                height: 100%; /* Контейнер занимает всю высоту окна */
+                display: none; /* Cкрываем элемент полностью */
+                justify-content: center; /* Горизонтально выравниваем содержимое по центру */
+                align-items: center; /* Вертикально выравниваем содержимое по центру */
+            }
+
+            .popup {
+                background-color: white; /* Белый фон всплывающего окна */
+                width: 300px; /* Ширина окна — 300 пикселей */
+                height: 300px; /* Высота окна — 300 пикселей */
+                padding: 30px; /* Внутренний отступ от краев окна до содержимого */
+                border-radius: 10px; /* Скругляем углы окна на 10 пикселей */
+                display: flex;
+                flex-direction: column;
+                justify-content: center; /* Горизонтально выравниваем содержимое по центру */
+                align-items: center; /* Вертикально выравниваем содержимое по центру */
+            }
+            .popup-container button {
+                font-size: 20px;
+                width: 200px;
+                height: 50px;
+                background-color: green;
+                border-radius: 10;
+                border-color: white;
+            }
+            .popup input {
+                font-size: 16px;
+                width: 100%;
+                height: 40px;
+                display: block;
+                margin-bottom: 40px;
+            }

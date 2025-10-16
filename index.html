@@ -1,0 +1,180 @@
+<!DOCTYPE html> <!-- Объявление типа документа HTML5 -->
+<html lang="en"> <!-- Язык документа — английский -->
+    <head> <!-- Метаданные страницы -->
+        <meta charset="UTF-8"> <!-- Кодировка документа UTF-8 -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптация под мобильные устройства -->
+        <title>Размеры и отступы донастройка каждого из элементов с 4х его сторон</title> <!-- Заголовок страницы -->
+        <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Устанавливаем предварительное соединение с сервером Google Fonts для ускорения загрузки шрифта -->
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Подключаем ещё одно предварительное соединение для домена, где хранятся файлы шрифтов, с поддержкой кросс-доменных запросов -->
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet"> <!-- Подключаем сам шрифт Roboto разных начертаний с сервиса Google Fonts -->
+        <link rel="stylesheet" href="css/my-style.css">
+        <script src="js/popup.js"></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+            // Ждём, пока весь HTML-документ будет полностью загружен и разобран браузером.
+            // Это нужно, чтобы элементы страницы уже существовали, когда мы будем к ним обращаться.
+
+            var container = document.querySelector(".popup-container");
+            // Находим элемент контейнера попапа по классу .popup-container и сохраняем его в переменную container.
+            // Этот элемент будет использоваться для показа/скрытия всплывающего окна.
+
+            var popupButtons = document.querySelectorAll(".open-popup");
+            // Находим все элементы (кнопки/ссылки) с классом .open-popup и сохраняем их в NodeList.
+            // NodeList — это массивоподобный объект, поэтому можно перебирать элементы.
+
+            for (let i = 0; i < popupButtons.length; i++) {
+                // Запускаем цикл по всем найденным кнопкам pop-up.
+
+                popupButtons[i].addEventListener("click", function () {
+                // Добавляем обработчик события 'click' для каждой кнопки.
+                // Когда пользователь нажимает на кнопку, выполняется функция.
+
+                container.style.display = "flex";
+                // Показываем контейнер попапа, меняя его стиль display на 'flex'.
+                // 'flex' используется, чтобы контейнер с попапом центрировался (см. CSS).
+                });
+            }
+
+            container.addEventListener("click", function (event) {
+                // Добавляем обработчик клика по самому контейнеру pop-up.
+                // Это нужно для того, чтобы закрывать попап при клике на фон, а не на саму форму.
+
+                if (event.target == container) {
+                // Проверяем, что клик был именно по контейнеру, а не по его внутренним элементам (например, форме).
+                // Если кликнули по пустому фону, то выполняем скрытие попапа.
+
+                container.style.display = "none";
+                // Скрываем контейнер, устанавливая display: none.
+                }
+            });
+            });
+        </script>
+
+    </head> <!-- Конец секции head -->
+
+    <body> <!-- Содержимое страницы -->
+        <div class="popup-container"> <!-- Контейнер для затемнённого фона, перекрывающего страницу -->
+            <form class="popup"> <!-- Всплывающее окно, внутри которого будет форма для ввода (например, телефона) -->
+            
+                <input class="input-name" type="text" placeholder="Введите ваше имя">
+    
+                <input class="input-email" type="email" placeholder="Введите E-Mail">
+        
+                <button type="submit">Отправить</button>
+                
+            </form>
+        </div>
+        <header> <!-- Шапка сайта -->
+            <div class="fixed-container"> <!-- Контейнер с фиксированной шириной и фоном -->
+                <div class="header-links"> <!-- Первый блок внутри контейнера — содержит меню -->
+                    <a href="#">Услуги</a> <!-- Ссылка -->
+                    <a href="#">Портфолио</a> <!-- Ссылка -->
+                    <a href="#">Стоимость</a> <!-- Ссылка -->
+                </div>
+                <div> <!-- Второй блок внутри контейнера — контактная информация -->
+                    <span>+7 (939) 316-96-66</span> <!-- Номер телефона -->
+                    <button class="light-button open-popup">Заказать звонок</button> <!-- Кнопка действия -->
+                </div>
+            </div>
+        </header>
+
+        <section class="first-block"> <!-- Flex-контейнер для содержимого первого раздела -->
+            <div class="fixed-container">
+                 <h1>Александр Тананов</h1> <!-- Заголовок первого раздела -->  
+                 <p>Frontend-разработчик и веб-верстальщик</p> <!-- Описание профессии -->
+                 <button class="dark-button open-popup">Узнать больше</button> <!-- Кнопка действия -->
+            </div>
+        </section>
+
+        <section class="second-section"> <!-- Второй раздел -->
+            <div class="fixed-container"> <!-- Контейнер с ограниченной шириной для выравнивания содержимого -->
+                <h2>Что я делаю</h2> <!-- Заголовок второго раздела -->
+                <div class="services"> <!-- Flex-контейнер для списка услуг -->
+
+                    <div>
+                        <img src="img/what-am-I-doing-img/free-icon-spellbook-233979.png" alt="картинка не загрузилась"> <!-- Добавлена иконка для услуги -->
+                        <p>Верстка лендинг-страниц и сайтов любой сложности</p>
+                    </div> <!-- Первый пункт услуги -->
+
+                    <div>
+                        <img src="img/what-am-I-doing-img/free-icon-cauldron-234001.png" alt="картинка не загрузилась"> <!-- Добавлена иконка для услуги -->
+                        <p>Адаптивная верстка под все браузеры и устройства</p>
+                    </div> <!-- Второй пункт услуги -->
+
+                    <div>
+                        <img src="img/what-am-I-doing-img/free-icon-owl-233992.png" alt="картинка не загрузилась"> <!-- Добавлена иконка для услуги -->
+                        <p>Frontend-разработка и программитрование</p>
+                    </div> <!-- Третий пункт услуги -->
+
+                    <div>
+                        <img src="img/what-am-I-doing-img/free-icon-magic-wand-233985.png" alt="картинка не загрузилась"> <!-- Добавлена иконка для услуги -->
+                        <p>Исправление и доработка существующей вёрстки</p>
+                    </div> <!-- Четвёртый пункт услуги -->
+
+                </div>  
+                <button class="light-button open-popup">Узнать стоимость</button>  <!-- Кнопка действия -->
+            </div>
+        </section>
+
+        <section class="third-section"> <!-- Третий раздел -->
+            <div class="fixed-container">
+                <h2>Примеры работ</h2> <!-- Заголовок третьего раздела -->
+                <div class="work-examples">
+
+                    <div>
+                        <img src="img/work-examples-img/ellow.png" alt="картинка не загрузилась"> <!-- Добавлена иконка примера работ -->
+                        <p>Сайт психолога Алексея Сергеева</p>
+                    </div>
+
+                    <div>
+                        <img src="img/work-examples-img/blu.png" alt="картинка не загрузилась"> <!-- Добавлена иконка примера работ -->
+                        <p>Сайт магазина детской одежды</p> 
+                    </div>
+
+                    <div>
+                        <img src="img/work-examples-img/pinc.png" alt="картинка не загрузилась"> <!-- Добавлена иконка примера работ -->
+                        <p>Сайт магазина &laquo;Рыболов&raquo;</p>
+                    </div>
+
+                </div>
+                <button class="light-button open-popup">Заказать проект</button> <!-- Кнопка действия -->
+            </div> 
+        </section>
+
+        <section class="price-info"> <!-- Четвёртый раздел -->
+            <div class="fixed-container">
+                <h2> <!-- Заголовок четвёртого раздела -->
+                    Адаптивная верстка под все устройства и браузеры <br>от 1000 &#8381; всего за 4 часа.*
+                </h2> 
+                <p>* Срок и стоимость могут отличаться от заявленных и рассчитываются
+                    индивидуально, в зависимости от сложности задач.
+                </p>
+            </div>
+        </section>
+
+        <footer> <!-- Подвал сайта -->
+            <div class="fixed-container"> <!-- Контейнер с фиксированной шириной и фоном -->
+                <div class="footer-links">
+                    <a href="#">Услуги</a> <!-- Ссылка -->
+                    <a href="#">Портфолио</a> <!-- Ссылка -->
+                    <a href="#">Стоимость</a> <!-- Ссылка -->
+                </div>
+            
+                <div class="contacts">
+                    <span>t_afrika_777ne@mail.com</span>
+                    <span>+7 (939) 316-96-66</span>
+                </div>
+                <div class="action">
+                    <button class="light-button open-popup">Заказать звонок</button>
+                    <div class="icons">
+                        <img src="img/icons-img/fb.png" alt="картинка не загрузилась">
+                        <img src="img/icons-img/vk.png" alt="картинка не загрузилась">
+                        <img src="img/icons-img/you.png" alt="картинка не загрузилась">
+                        <img src="img/icons-img/telegram.png" alt="картинка не загрузилась">
+                        <img src="img/icons-img/inst.png" alt="картинка не загрузилась">
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
